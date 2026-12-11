@@ -142,6 +142,8 @@ generation:
           timeout_seconds: 1800
 ```
 
+Copilot CLI 1.0.105 に対応した Bridge を使用しています。廃止された `--no-remote`／`--no-remote-export` は付与せず、`--sync-session=off` でセッション履歴の同期を無効にします。
+
 Windows の npm 版 GitHub Copilot CLI は、Bridge が PATH 上の `copilot.cmd`／`copilot.ps1` と既知のパッケージ構成からネイティブの `copilot.exe` を自動解決します。通常は `cli.executable` の絶対パス指定は不要です。明示設定した実行ファイルは引き続き優先します。対応する本体がない場合や未対応の構成では、探索先・理由・対処方法を示して停止します。`config list` や通常の `--dry-run` は実行ファイルの存在・起動・認証までは確認しません。
 
 ```shell
