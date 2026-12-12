@@ -426,8 +426,8 @@ def test_config_list_is_read_only_and_reports_winning_sources(
     global_config = tmp_path / "global.yaml"
     global_config.write_text("max_input_bytes: 100\n", encoding="utf-8")
     monkeypatch.setattr(config_module, "global_config_path", lambda: global_config)
-    local_config = tmp_path / ".tkn" / "config.yaml"
-    local_config.parent.mkdir()
+    local_config = tmp_path / ".tkn" / "doc_summarizer" / "config.yaml"
+    local_config.parent.mkdir(parents=True)
     local_config.write_text("max_input_bytes: 200\n", encoding="utf-8")
     explicit_config = tmp_path / "explicit.yaml"
     explicit_config.write_text("max_input_bytes: 300\n", encoding="utf-8")

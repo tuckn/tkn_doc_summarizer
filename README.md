@@ -295,7 +295,7 @@ URL 入力の Frontmatter、出典の順序、保存先の変更、再生成と�
 
 ## 設定
 
-設定は組み込み値、ユーザー設定 `~/.tkn/doc_summarizer/config.yaml`、作業フォルダの `./.tkn/config.yaml`、`--config`、コマンドオプションの順に上書きします。
+設定は組み込み値、ユーザー設定 `~/.tkn/doc_summarizer/config.yaml`、作業フォルダの `./.tkn/doc_summarizer/config.yaml`、`--config`、コマンドオプションの順に上書きします。
 `config list` の `values.*` と `value_sources.*` で有効値と決定元を確認できます。
 接続先・モデルは同じ設定ファイルの `genai_profiles` で管理し、各生成プロファイルから名前で参照します。Bridge の設定ファイルは読みません。
 

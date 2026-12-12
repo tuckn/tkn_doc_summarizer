@@ -32,11 +32,11 @@ generationResolved.comparison.will_call_provider=false
 | --- | --- | --- |
 | 1 | 組み込み既定値 | 設定ファイルがなくても使う値 |
 | 2 | `~/.tkn/doc_summarizer/config.yaml` | ユーザーの通常設定 |
-| 3 | `./.tkn/config.yaml` | 実行時の作業フォルダ固有の設定 |
+| 3 | `./.tkn/doc_summarizer/config.yaml` | 実行時の作業フォルダ固有の設定 |
 | 4 | `--config FILE` | 明示した YAML ファイル |
 | 5 | コマンドラインオプション | その実行だけの上書き |
 
-通常の相対パスは設定ファイルの場所ではなく、実行時の作業フォルダを基準に解決します。`summary_prompt` にファイル名だけを指定した場合は、専用の `~/.tkn/doc_summarizer/prompts/` から探します。`./.tkn/config.yaml` は Git 管理対象外です。
+通常の相対パスは設定ファイルの場所ではなく、実行時の作業フォルダを基準に解決します。`summary_prompt` にファイル名だけを指定した場合は、専用の `~/.tkn/doc_summarizer/prompts/` から探します。`./.tkn/doc_summarizer/config.yaml` は Git 管理対象外です。前の場所の `./.tkn/config.yaml` は読みません。ホームフォルダで実行すると、作業フォルダの設定はユーザー設定と同じファイルになるため、ユーザー設定として1回だけ読みます。
 
 組み込み既定値と主な設定項目は次のとおりです。[同梱設定例](../../src/doc_summarizer/resources/config.example.yaml)は `config init` が作る全項目の例です。例中の URL 検索先は置換用のパスなので、実際の保存先に変更してください。
 
@@ -84,7 +84,7 @@ source_roots:
 
 接続先・モデルは、この設定ファイルのトップレベル `genai_profiles` で管理します。
 Bridge の設定ファイル `~/.tkn/genai_bridge/config.yaml` と、Bridge としての作業フォルダの設定は読みません。検証した接続設定を Bridge の `Runtime` へ直接渡すため、本 CLI のインストールだけで動作します。
-作業フォルダの `./.tkn/config.yaml` は、本 CLI の設定として読み込みます。
+作業フォルダの `./.tkn/doc_summarizer/config.yaml` は、本 CLI の設定として読み込みます。
 
 組み込みの接続先は次の4件です。`model: null` は各 CLI の既定モデルを使い、CLI の既存のログイン状態で認証します。
 

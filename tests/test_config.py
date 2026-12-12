@@ -80,7 +80,7 @@ def test_five_layer_precedence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     )
     monkeypatch.setattr(config_module, "global_config_path", lambda: global_config)
     cwd = tmp_path / "project"
-    local = cwd / ".tkn" / "config.yaml"
+    local = cwd / ".tkn" / "doc_summarizer" / "config.yaml"
     local.parent.mkdir(parents=True)
     local.write_text(
         "generation:\n  summary:\n    profiles:\n      default:\n"
@@ -238,8 +238,8 @@ def test_nested_profiles_merge_and_cli_targets_selected_profile(
         encoding="utf-8",
     )
     monkeypatch.setattr(config_module, "global_config_path", lambda: global_config)
-    local = tmp_path / ".tkn" / "config.yaml"
-    local.parent.mkdir()
+    local = tmp_path / ".tkn" / "doc_summarizer" / "config.yaml"
+    local.parent.mkdir(parents=True)
     local.write_text(
         "generation:\n  summary:\n    default_profile: work\n    profiles:\n"
         "      work:\n        overrides:\n          model: project\n",
@@ -500,3 +500,25 @@ def test_genai_profiles_merge_by_name_and_field(
     assert resolved.value_sources["genai_profiles.custom.model"] == str(explicit)
     assert resolved.value_sources["genai_profiles.custom.cli.executable"] == str(global_config)
     assert resolved.config.generation.summary.selected.genai_profile == "custom"
+
+
+def test_previous_working_folder_location_is_not_read(tmp_path: Path) -> None:
+    previous = tmp_path / ".tkn" / "config.yaml"
+    previous.parent.mkdir()
+    previous.write_text("another_application: true\n", encoding="utf-8")
+    assert resolve_config(cwd=tmp_path).sources == ["built-in defaults"]
+
+
+def test_home_folder_reads_the_user_config_once(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    user = tmp_path / ".tkn" / "doc_summarizer" / "config.yaml"
+    user.parent.mkdir(parents=True)
+    user.write_text("max_input_bytes: 10\n", encoding="utf-8")
+    monkeypatch.setattr(config_module, "global_config_path", lambda: user)
+    reads: list[Path] = []
+    load = config_module._load_yaml
+    monkeypatch.setattr(config_module, "_load_yaml", lambda path: reads.append(path) or load(path))
+    assert resolve_config(cwd=tmp_path).sources == ["built-in defaults", str(user)]
+    assert reads == [user]

@@ -211,6 +211,10 @@ def global_config_path() -> Path:
     return user_root() / "config.yaml"
 
 
+def project_config_path(cwd: Path) -> Path:
+    return cwd / ".tkn" / APP_ID / "config.yaml"
+
+
 def config_example_bytes() -> bytes:
     resource_name = "resources/config.example.yaml"
     resource = files("doc_summarizer").joinpath(resource_name)
@@ -384,7 +388,11 @@ def resolve_config(
     values = default_values()
     sources = ["built-in defaults"]
     value_sources = {key: sources[0] for key in _leaves(values)}
-    candidates = [global_config_path(), current / ".tkn" / "config.yaml"]
+    candidates = [global_config_path()]
+    project = project_config_path(current)
+    # In the home folder both paths name the same file: read it once, as the user config.
+    if project.resolve() != global_config_path().resolve():
+        candidates.append(project)
     if explicit_config is not None:
         explicit = explicit_config.expanduser()
         explicit = explicit if explicit.is_absolute() else (current / explicit).resolve()
